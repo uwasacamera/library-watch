@@ -1,0 +1,28 @@
+name: Soja Library Watch
+
+on:
+  schedule:
+    - cron: '0 21 * * *'   # 日本時間 朝6時
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Run script
+        run: python library_watch.py
+        env:
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
